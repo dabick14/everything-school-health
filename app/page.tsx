@@ -1,600 +1,306 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
 import {
-  BookOpen,
-  Calendar,
-  CheckCircle,
-  ChevronRight,
-  Clock,
-  FileText,
-  Heart,
-  Mail,
-  MapPin,
+  ArrowRight,
+  ArrowUpRight,
+  EnvelopeSimple,
+  FirstAidKit,
+  Heartbeat,
   Phone,
-  Shield,
-  Users,
-} from 'lucide-react'
+  ShieldCheck,
+  Stethoscope,
+  Trophy,
+  UsersThree,
+  WhatsappLogo,
+} from '@phosphor-icons/react/dist/ssr'
+import { Nav } from '@/components/site/nav'
+import { Footer } from '@/components/site/footer'
+import { MessageButton } from '@/components/site/message-button'
+import { Reveal } from '@/components/site/reveal'
+import { HealthCheckOffer, Process } from '@/components/site/sections'
+import { Faq, type FaqItem } from '@/components/site/faq'
+import { ContactForm } from '@/components/site/contact-form'
+import { site, whatsappLink } from '@/lib/site'
+
+const proof = [
+  { icon: ShieldCheck, text: 'Aligned with the GES SHEP minimum package' },
+  { icon: Heartbeat, text: 'Hands-on CPR and first aid training' },
+  { icon: Stethoscope, text: 'Qualified nurses, counsellors and physiotherapists' },
+  { icon: UsersThree, text: 'Over 20 years of combined experience' },
+]
+
+const faqs: FaqItem[] = [
+  {
+    q: 'What is the SHEP minimum package?',
+    a: 'It is the set of school health services the Ghana Education Service expects every basic and secondary school to have in place under the School Health Education Programme. We help you meet it with a programme coordinated by a qualified expert.',
+  },
+  {
+    q: 'Can you provide a school nurse, even temporarily?',
+    a: 'Yes. We place qualified school nurses, counsellors and physiotherapists, and we provide substitute and temporary staff when yours are away, so care does not stop.',
+  },
+  {
+    q: 'Who is the CPR and first aid training for?',
+    a: 'Teachers, administrators, coaches and support staff. Sessions are hands-on, so everyone practises on training manikins instead of just watching.',
+  },
+  {
+    q: 'Do you cover sports events?',
+    a: 'Yes. We provide qualified medical professionals on site for sports events, and we help schools plan athletic safety all year round.',
+  },
+  {
+    q: 'What does the School Health Check cost?',
+    a: 'Nothing. It is a free first conversation so you can see where your school stands before you commit to anything.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Send us a message on WhatsApp or fill in the form below. Tell us your school and what you need, and we will take it from there.',
+  },
+]
 
 export default function Home() {
   return (
-    <div className='flex min-h-screen flex-col'>
-      <header className='sticky top-0 z-50 w-full border-b bg-white'>
-        <div className='container flex h-16 items-center justify-between'>
-          <div className='flex items-center gap-2'>
-            <Image
-              src='/eshlogo.svg'
-              alt='ESH Logo'
-              width={100}
-              height={40}
-              className='h-8 w-auto'
-              priority
-            />
-          </div>
-          <nav className='hidden md:flex gap-6'>
-            <Link
-              href='#services'
-              className='text-sm font-medium hover:text-orange-500 transition-colors'
-            >
-              Services
-            </Link>
-            <Link
-              href='#about'
-              className='text-sm font-medium hover:text-orange-500 transition-colors'
-            >
-              About Us
-            </Link>
-            <Link
-              href='#approach'
-              className='text-sm font-medium hover:text-orange-500 transition-colors'
-            >
-              Our Approach
-            </Link>
-            <Link
-              href='#testimonials'
-              className='text-sm font-medium hover:text-orange-500 transition-colors'
-            >
-              Testimonials
-            </Link>
-            <Link
-              href='#contact'
-              className='text-sm font-medium hover:text-orange-500 transition-colors'
-            >
-              Contact
-            </Link>
-          </nav>
-          <div className='flex items-center gap-4'>
-            <Button
-              variant='outline'
-              className='hidden md:flex border-orange-500 text-orange-500 hover:bg-orange-50'
-            >
-              <Phone className='mr-2 h-4 w-4' /> Call Us
-            </Button>
-            <Button className='bg-orange-500 hover:bg-orange-600'>
-              Book Consultation
-            </Button>
-          </div>
-        </div>
-      </header>
-      <main className='flex-1'>
-        <section className='w-full py-12 md:py-24 lg:py-32'>
-          <div className='container px-4 md:px-6'>
-            <div className='grid gap-6 lg:grid-cols-2 lg:gap-12 items-center'>
-              <div className='space-y-4'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  Trusted by Schools Nationwide
-                </div>
-                <h1 className='text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl'>
-                  Everything School Health
+    <>
+      <Nav />
+      <main>
+        {/* Hero */}
+        <section className='px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-16'>
+          <div className='mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
+            <div>
+              <Reveal>
+                <p className='text-xs font-medium uppercase tracking-[0.16em] text-accent-text'>
+                  School health for Ghanaian schools
+                </p>
+              </Reveal>
+              <Reveal delay={0.06}>
+                <h1 className='mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-[-0.035em] md:text-6xl xl:text-[4.5rem]'>
+                  Your school&apos;s health programme, handled.
                 </h1>
-                <p className='max-w-[600px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed'>
-                  Supporting students&apos; success through comprehensive and
-                  preventive methods.
+              </Reveal>
+              <Reveal delay={0.12}>
+                <p className='mt-7 max-w-[44ch] text-lg leading-relaxed text-muted md:text-xl'>
+                  We plan it, staff it and train your team, so emergencies get handled and SHEP standards are met.
                 </p>
-                <div className='flex flex-col gap-2 min-[400px]:flex-row'>
-                  <Button className='bg-orange-500 hover:bg-orange-600'>
-                    Get Started
-                    <ChevronRight className='ml-2 h-4 w-4' />
-                  </Button>
-                  <Button
-                    variant='outline'
-                    className='border-orange-500 text-orange-500 hover:bg-orange-50'
-                  >
-                    Learn More
-                  </Button>
-                </div>
-              </div>
-              <div className='flex justify-center'>
-                <Image
-                  src='/eshfront1.svg?height=550&width=550'
-                  width={550}
-                  height={550}
-                  alt='School Health Consultancy'
-                  className='rounded-lg object-cover'
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id='services' className='w-full py-12 md:py-24 bg-orange-50'>
-          <div className='container px-4 md:px-6'>
-            <div className='flex flex-col items-center justify-center space-y-4 text-center'>
-              <div className='space-y-2'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  Our Services
-                </div>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-5xl'>
-                  Comprehensive School Health Solutions
-                </h2>
-                <p className='max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed'>
-                  At Everything School Health, we use comprehensive and
-                  preventive processes to plan and deliver services that foster
-                  students&apos; safety, wellness, and learning. We also ensure
-                  compliance with state regulations, ensuring a fully
-                  implemented evidence-based school health program coordinated
-                  by a qualified expert to meet the required Minimum Package of
-                  the School Health and Education Programme (SHEP) of the Ghana
-                  Education Service for all basic and secondary schools.
-                </p>
-              </div>
-            </div>
-            <div className='mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-3'>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <Shield className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>Consulting Services</h3>
-                <p className='mt-2 text-gray-500'>
-                  We offer school health consultancy services including program
-                  evaluation, policy development, and staffing.
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <Users className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>Training Programs</h3>
-                <p className='mt-2 text-gray-500'>
-                  Expert training for school communities in medical emergency
-                  response. Learn CPR and First Aid. Be ready to save lives.
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <FileText className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>Staffing Solutions</h3>
-                <p className='mt-2 text-gray-500'>
-                  We offer qualified school nurses, counselors, and physical
-                  therapists, as well as substitute/temporary staff to ensure
-                  continuous care.
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <CheckCircle className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>
-                  Athletic Safety Support
-                </h3>
-                <p className='mt-2 text-gray-500'>
-                  Partner with ESH to protect your athletes with expert safety
-                  consulting, staffing, and training.
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <Calendar className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>
-                  On-Site Medical Support
-                </h3>
-                <p className='mt-2 text-gray-500'>
-                  On-site medical support for sporting events. Qualified
-                  professionals ready to assist.
-                </p>
-              </div>
-              {/* <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                  <BookOpen className='h-6 w-6' />
-                </div>
-                <h3 className='mt-4 text-xl font-bold'>Resource Development</h3>
-                <p className='mt-2 text-gray-500'>
-                  Create customized health resources and materials for your
-                  school community.
-                </p>
-              </div> */}
-            </div>
-          </div>
-        </section>
-
-        <section id='about' className='w-full py-12 md:py-24 lg:py-32'>
-          <div className='container px-4 md:px-6'>
-            <div className='grid gap-6 lg:grid-cols-2 lg:gap-12 items-center'>
-              <div className='flex justify-center'>
-                <Image
-                  src='/eshfront3.jpg?height=550&width=550'
-                  width={550}
-                  height={550}
-                  alt='About Everything School Health'
-                  className='rounded-lg object-cover'
-                />
-              </div>
-              <div className='space-y-4'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  About Us
-                </div>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl'>
-                  Who We Are
-                </h2>
-                <p className='text-gray-500 md:text-xl/relaxed'>
-                  Everything School Health (ESH) was founded by a team of
-                  healthcare professionals and educators passionate about
-                  improving health outcomes in educational settings.
-                </p>
-                <p className='text-gray-500 md:text-xl/relaxed'>
-                  With over 20 years of combined experience, our consultants
-                  bring expertise in public health, education, nursing, and
-                  policy development to help schools create environments that
-                  support the health and wellbeing of all students and staff.
-                </p>
-                <div className='flex flex-col gap-2 min-[400px]:flex-row'>
-                  <Button className='bg-orange-500 hover:bg-orange-600'>
-                    Meet Our Team
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id='approach' className='w-full py-12 md:py-24 bg-orange-50'>
-          <div className='container px-4 md:px-6'>
-            <div className='flex flex-col items-center justify-center space-y-4 text-center'>
-              <div className='space-y-2'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  Our Approach
-                </div>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-5xl'>
-                  How We Work With Schools
-                </h2>
-                <p className='max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed'>
-                  Our collaborative approach ensures that health initiatives are
-                  tailored to your school&apos;s unique needs.
-                </p>
-              </div>
-            </div>
-            <div className='mx-auto grid max-w-5xl gap-8 py-12'>
-              <div className='grid gap-6 md:grid-cols-2 md:gap-12'>
-                <div className='flex flex-col gap-2'>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                    <div className='text-xl font-bold'>1</div>
-                  </div>
-                  <h3 className='text-xl font-bold'>Assessment</h3>
-                  <p className='text-gray-500'>
-                    We begin by conducting a comprehensive assessment of your
-                    school&apos;s current health policies, programs, and
-                    environment.
-                  </p>
-                </div>
-                <div className='flex flex-col gap-2'>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                    <div className='text-xl font-bold'>2</div>
-                  </div>
-                  <h3 className='text-xl font-bold'>Planning</h3>
-                  <p className='text-gray-500'>
-                    Based on assessment findings, we work with your team to
-                    develop a customized action plan that addresses your
-                    school&apos;s specific needs and priorities.
-                  </p>
-                </div>
-              </div>
-              <div className='grid gap-6 md:grid-cols-2 md:gap-12'>
-                <div className='flex flex-col gap-2'>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                    <div className='text-xl font-bold'>3</div>
-                  </div>
-                  <h3 className='text-xl font-bold'>Implementation</h3>
-                  <p className='text-gray-500'>
-                    We provide guidance and support as you implement new health
-                    initiatives, policies, and programs.
-                  </p>
-                </div>
-                <div className='flex flex-col gap-2'>
-                  <div className='flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-500'>
-                    <div className='text-xl font-bold'>4</div>
-                  </div>
-                  <h3 className='text-xl font-bold'>Evaluation & Refinement</h3>
-                  <p className='text-gray-500'>
-                    We help you evaluate the effectiveness of your health
-                    initiatives and make adjustments as needed to ensure ongoing
-                    success.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id='testimonials' className='w-full py-12 md:py-24 lg:py-32'>
-          <div className='container px-4 md:px-6'>
-            <div className='flex flex-col items-center justify-center space-y-4 text-center'>
-              <div className='space-y-2'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  Testimonials
-                </div>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-5xl'>
-                  What Schools Say About Us
-                </h2>
-                <p className='max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed'>
-                  Hear from the schools we&apos;ve partnered with to improve
-                  health and wellbeing.
-                </p>
-              </div>
-            </div>
-            <div className='mx-auto grid max-w-5xl gap-6 py-12 lg:grid-cols-2'>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex items-start gap-4'>
-                  <Image
-                    src='/placeholder.svg?height=60&width=60'
-                    width={60}
-                    height={60}
-                    alt='Principal'
-                    className='rounded-full'
-                  />
-                  <div>
-                    <h3 className='text-lg font-bold'>Sarah Johnson</h3>
-                    <p className='text-sm text-gray-500'>
-                      Principal, Oakridge Elementary
-                    </p>
-                  </div>
-                </div>
-                <p className='mt-4 text-gray-500'>
-                  &quot;Working with ESH has transformed our approach to student
-                  health. Their comprehensive assessment helped us identify gaps
-                  in our policies, and their guidance in developing new programs
-                  has been invaluable.&quot;
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex items-start gap-4'>
-                  <Image
-                    src='/placeholder.svg?height=60&width=60'
-                    width={60}
-                    height={60}
-                    alt='School Nurse'
-                    className='rounded-full'
-                  />
-                  <div>
-                    <h3 className='text-lg font-bold'>Michael Chen</h3>
-                    <p className='text-sm text-gray-500'>
-                      School Nurse, Westfield High School
-                    </p>
-                  </div>
-                </div>
-                <p className='mt-4 text-gray-500'>
-                  "The training ESH provided to our staff was exceptional. They
-                  tailored the content to our specific needs and delivered it in
-                  an engaging way that resonated with everyone."
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex items-start gap-4'>
-                  <Image
-                    src='/placeholder.svg?height=60&width=60'
-                    width={60}
-                    height={60}
-                    alt='Superintendent'
-                    className='rounded-full'
-                  />
-                  <div>
-                    <h3 className='text-lg font-bold'>David Rodriguez</h3>
-                    <p className='text-sm text-gray-500'>
-                      Superintendent, Riverdale School District
-                    </p>
-                  </div>
-                </div>
-                <p className='mt-4 text-gray-500'>
-                  &quot;ESH helped us develop a district-wide wellness policy
-                  that has had a positive impact on both students and staff.
-                  Their expertise and collaborative approach made the process
-                  smooth and effective.&quot;
-                </p>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <div className='flex items-start gap-4'>
-                  <Image
-                    src='/placeholder.svg?height=60&width=60'
-                    width={60}
-                    height={60}
-                    alt='Health Teacher'
-                    className='rounded-full'
-                  />
-                  <div>
-                    <h3 className='text-lg font-bold'>Lisa Thompson</h3>
-                    <p className='text-sm text-gray-500'>
-                      Health Teacher, Meadowbrook Middle School
-                    </p>
-                  </div>
-                </div>
-                <p className='mt-4 text-gray-500'>
-                  &quot;The curriculum resources provided by ESH have
-                  revolutionized my health classes. Students are more engaged,
-                  and I feel more confident in delivering content that is both
-                  evidence-based and relevant.&quot;
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id='contact' className='w-full py-12 md:py-24 bg-orange-50'>
-          <div className='container px-4 md:px-6'>
-            <div className='grid gap-6 lg:grid-cols-2 lg:gap-12 items-center'>
-              <div className='space-y-4'>
-                <div className='inline-block rounded-lg bg-orange-100 px-3 py-1 text-sm text-orange-600'>
-                  Contact Us
-                </div>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl'>
-                  Get in Touch
-                </h2>
-                <p className='text-gray-500 md:text-xl/relaxed'>
-                  Ready to improve health and wellbeing at your school? Contact
-                  us today to schedule a consultation.
-                </p>
-                <div className='space-y-4'>
-                  <div className='flex items-center gap-2'>
-                    <Phone className='h-5 w-5 text-orange-500' />
-                    <span className='text-gray-500'>(233) 543-094511</span>
-                  </div>
-                  <div className='flex items-center gap-2'>
-                    <Mail className='h-5 w-5 text-orange-500' />
-                    <span className='text-gray-500'>
-                      info@everythingschoolhealth.com
-                    </span>
-                  </div>
-                  {/* <div className='flex items-center gap-2'>
-                    <MapPin className='h-5 w-5 text-orange-500' />
-                    <span className='text-gray-500'>
-                      123 Health Street, Suite 456, Education City
-                    </span>
-                  </div>
-                  <div className='flex items-center gap-2'>
-                    <Clock className='h-5 w-5 text-orange-500' />
-                    <span className='text-gray-500'>
-                      Monday - Friday: 8:00 AM - 5:00 PM
-                    </span>
-                  </div> */}
-                </div>
-              </div>
-              <div className='rounded-lg border bg-white p-6 shadow-sm'>
-                <form className='space-y-4'>
-                  <div className='grid gap-4 sm:grid-cols-2'>
-                    <div className='space-y-2'>
-                      <label
-                        htmlFor='first-name'
-                        className='text-sm font-medium leading-none'
-                      >
-                        First name
-                      </label>
-                      <input
-                        id='first-name'
-                        className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-                        placeholder='Enter your first name'
-                      />
-                    </div>
-                    <div className='space-y-2'>
-                      <label
-                        htmlFor='last-name'
-                        className='text-sm font-medium leading-none'
-                      >
-                        Last name
-                      </label>
-                      <input
-                        id='last-name'
-                        className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-                        placeholder='Enter your last name'
-                      />
-                    </div>
-                  </div>
-                  <div className='space-y-2'>
-                    <label
-                      htmlFor='email'
-                      className='text-sm font-medium leading-none'
-                    >
-                      Email
-                    </label>
-                    <input
-                      id='email'
-                      type='email'
-                      className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-                      placeholder='Enter your email'
-                    />
-                  </div>
-                  <div className='space-y-2'>
-                    <label
-                      htmlFor='school'
-                      className='text-sm font-medium leading-none'
-                    >
-                      School/District
-                    </label>
-                    <input
-                      id='school'
-                      className='flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-                      placeholder='Enter your school or district name'
-                    />
-                  </div>
-                  <div className='space-y-2'>
-                    <label
-                      htmlFor='message'
-                      className='text-sm font-medium leading-none'
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id='message'
-                      className='flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-                      placeholder="Tell us about your school's health needs"
-                    />
-                  </div>
-                  <Button className='w-full bg-orange-500 hover:bg-orange-600'>
-                    Submit
-                  </Button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className='w-full py-12 md:py-24 lg:py-32 border-t'>
-          <div className='container px-4 md:px-6'>
-            <div className='flex flex-col items-center justify-center space-y-4 text-center'>
-              <div className='space-y-2'>
-                <h2 className='text-3xl font-bold tracking-tighter sm:text-5xl'>
-                  Ready to Transform School Health?
-                </h2>
-                <p className='max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed'>
-                  Partner with Everything School Health to create a healthier
-                  environment for your students and staff.
-                </p>
-              </div>
-              <div className='flex flex-col gap-2 min-[400px]:flex-row'>
-                <Button className='bg-orange-500 hover:bg-orange-600'>
-                  Schedule a Consultation
-                </Button>
-                <Button
-                  variant='outline'
-                  className='border-orange-500 text-orange-500 hover:bg-orange-50'
+              </Reveal>
+              <Reveal delay={0.18} className='mt-10 flex flex-wrap items-center gap-3'>
+                <MessageButton size='lg' />
+                <Link
+                  href='#services'
+                  className='inline-flex h-14 items-center gap-2 rounded-full border border-line px-7 font-medium transition-colors hover:border-ink'
                 >
-                  Download Our Brochure
-                </Button>
-              </div>
+                  See services
+                  <ArrowRight className='size-4' aria-hidden />
+                </Link>
+              </Reveal>
             </div>
+            <Reveal delay={0.1} className='relative'>
+              <div className='relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/5.2]'>
+                <Image
+                  src='/eshfront3.jpg'
+                  alt='An ESH trainer guides a teacher through rescue breaths on a CPR manikin'
+                  fill
+                  priority
+                  sizes='(min-width: 1024px) 50vw, 100vw'
+                  className='object-cover object-[60%_50%]'
+                />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Proof strip */}
+        <section aria-label='Why schools choose ESH' className='px-4 md:px-8'>
+          <ul className='mx-auto grid max-w-7xl gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4'>
+            {proof.map(({ icon: Icon, text }) => (
+              <li key={text} className='flex items-center gap-4 bg-surface p-6'>
+                <Icon className='size-7 shrink-0 text-accent-text' aria-hidden />
+                <span className='text-[15px] leading-snug'>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Problem */}
+        <section className='px-4 py-24 md:px-8 md:py-36'>
+          <Reveal className='mx-auto max-w-5xl'>
+            <p className='font-display text-3xl leading-[1.15] tracking-tight md:text-5xl md:leading-[1.1]'>
+              Most schools only find the gaps in their health plan on the day a child gets hurt.{' '}
+              <span className='text-muted'>
+                No trained first aider on duty. An empty first aid box. A policy nobody has read. We fix that before it matters.
+              </span>
+            </p>
+          </Reveal>
+        </section>
+
+        {/* Services bento */}
+        <section id='services' className='px-4 pb-20 md:px-8 md:pb-28'>
+          <div className='mx-auto max-w-7xl'>
+            <Reveal>
+              <h2 className='max-w-[20ch] font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>
+                Everything your school needs to keep students healthy.
+              </h2>
+            </Reveal>
+
+            <div className='mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-[auto_auto_auto]'>
+              {/* Training, with photo */}
+              <Reveal className='group relative min-h-[420px] overflow-hidden rounded-3xl md:col-span-4 md:row-span-2'>
+                <Image
+                  src='/eshfront2.JPG'
+                  alt='School staff practising chest compressions on CPR manikins'
+                  fill
+                  sizes='(min-width: 768px) 66vw, 100vw'
+                  className='object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]'
+                />
+                <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent' />
+                <div className='absolute inset-x-0 bottom-0 p-7 text-white md:p-10'>
+                  <FirstAidKit className='size-8' aria-hidden />
+                  <h3 className='mt-4 font-display text-3xl tracking-tight md:text-4xl'>CPR and first aid training</h3>
+                  <p className='mt-3 max-w-[46ch] leading-relaxed text-white/85'>
+                    Hands-on sessions that get teachers and staff ready to act in the first minutes of an emergency.
+                  </p>
+                </div>
+              </Reveal>
+
+              {/* Consulting */}
+              <Reveal delay={0.06} className='md:col-span-2'>
+                <Link
+                  href='/consulting'
+                  className='group flex h-full min-h-[240px] flex-col justify-between rounded-3xl bg-accent p-7 text-on-accent transition-transform duration-500 hover:-translate-y-1'
+                >
+                  <div className='flex items-start justify-between'>
+                    <ShieldCheck className='size-8' aria-hidden />
+                    <ArrowUpRight className='size-6 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5' aria-hidden />
+                  </div>
+                  <div>
+                    <h3 className='font-display text-2xl tracking-tight'>School health consulting</h3>
+                    <p className='mt-2 leading-relaxed'>Programme reviews, health policies and SHEP compliance, done with your team.</p>
+                  </div>
+                </Link>
+              </Reveal>
+
+              {/* Staffing */}
+              <Reveal delay={0.12} className='flex min-h-[240px] flex-col justify-between rounded-3xl border border-line bg-surface p-7 md:col-span-2'>
+                <Stethoscope className='size-8 text-accent-text' aria-hidden />
+                <div>
+                  <h3 className='font-display text-2xl tracking-tight'>Qualified health staff</h3>
+                  <p className='mt-2 leading-relaxed text-muted'>
+                    School nurses, counsellors and physiotherapists, plus temporary cover so care never stops.
+                  </p>
+                </div>
+              </Reveal>
+
+              {/* Athletic safety */}
+              <Reveal className='flex min-h-[220px] flex-col justify-between gap-10 rounded-3xl bg-panel p-7 text-on-panel md:col-span-3 md:p-10'>
+                <Trophy className='size-8 text-accent' aria-hidden />
+                <div>
+                  <h3 className='font-display text-2xl tracking-tight md:text-3xl'>Athletic safety</h3>
+                  <p className='mt-2 max-w-[44ch] leading-relaxed text-on-panel-muted'>
+                    Safety planning, staffing and training to protect your student athletes all season.
+                  </p>
+                </div>
+              </Reveal>
+
+              {/* Event cover */}
+              <Reveal delay={0.06} className='flex min-h-[220px] flex-col justify-between gap-10 rounded-3xl border border-line bg-accent-soft p-7 md:col-span-3 md:p-10'>
+                <Heartbeat className='size-8 text-accent-text' aria-hidden />
+                <div>
+                  <h3 className='font-display text-2xl tracking-tight md:text-3xl'>Medical cover for sports events</h3>
+                  <p className='mt-2 max-w-[44ch] leading-relaxed text-muted'>
+                    Qualified professionals on site at your sports days, games and inter-school competitions.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <HealthCheckOffer />
+
+        <Process />
+
+        {/* About */}
+        <section id='about' className='px-4 py-20 md:px-8 md:py-28'>
+          <div className='mx-auto max-w-7xl border-t border-line pt-16 md:pt-20'>
+            <Reveal>
+              <h2 className='max-w-[22ch] font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>
+                Built by health professionals and educators who work in schools.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08} className='mt-10 grid gap-8 md:grid-cols-2 md:gap-16'>
+              <p className='text-lg leading-relaxed text-muted'>
+                Everything School Health was founded by a team of healthcare professionals and educators who wanted better health outcomes for students and staff.
+              </p>
+              <p className='text-lg leading-relaxed text-muted'>
+                Our consultants bring over 20 years of combined experience across public health, nursing, education and policy, and we put all of it into making your school a safer place to learn.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id='faq' className='px-4 py-20 md:px-8 md:py-28'>
+          <div className='mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20'>
+            <Reveal className='lg:sticky lg:top-28 lg:self-start'>
+              <h2 className='font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>Questions schools ask us</h2>
+              <p className='mt-5 max-w-[34ch] leading-relaxed text-muted'>
+                Something else on your mind? Ask us directly on WhatsApp.
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <Faq items={faqs} />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id='contact' className='px-4 pb-24 pt-8 md:px-8 md:pb-32'>
+          <div className='mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20'>
+            <Reveal className='min-w-0'>
+              <h2 className='font-display text-5xl font-semibold leading-[1] tracking-[-0.03em] md:text-6xl'>
+                Tell us about your school.
+              </h2>
+              <p className='mt-6 max-w-[40ch] text-lg leading-relaxed text-muted'>
+                Send a message and a member of our team will get back to you to talk through what your school needs.
+              </p>
+              <div className='mt-12 grid gap-3'>
+                <ContactRow href={whatsappLink()} external icon={<WhatsappLogo weight='fill' className='size-5' />} label='WhatsApp' value={site.phoneDisplay} />
+                <ContactRow href={site.phoneHref} icon={<Phone className='size-5' />} label='Call' value={site.phoneDisplay} />
+                <ContactRow href={`mailto:${site.email}`} icon={<EnvelopeSimple className='size-5' />} label='Email' value={site.email} />
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <ContactForm />
+            </Reveal>
           </div>
         </section>
       </main>
-      <footer className='w-full border-t py-6 md:py-0'>
-        <div className='container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row'>
-          <div className='flex items-center gap-2'>
-            <Heart className='h-6 w-6 text-orange-500' />
-            <p className='text-sm text-gray-500'>
-              © 2025 Everything School Health. All rights reserved.
-            </p>
-          </div>
-          <nav className='flex gap-4 sm:gap-6'>
-            <Link href='#' className='text-sm text-gray-500 hover:underline'>
-              Privacy Policy
-            </Link>
-            <Link href='#' className='text-sm text-gray-500 hover:underline'>
-              Terms of Service
-            </Link>
-            <Link href='#' className='text-sm text-gray-500 hover:underline'>
-              Sitemap
-            </Link>
-          </nav>
-        </div>
-      </footer>
-    </div>
+      <Footer />
+    </>
+  )
+}
+
+function ContactRow({
+  href,
+  icon,
+  label,
+  value,
+  external,
+}: {
+  href: string
+  icon: React.ReactNode
+  label: string
+  value: string
+  external?: boolean
+}) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className='group flex min-w-0 items-center gap-4 rounded-full border border-line py-2 pl-2 pr-6 transition-colors hover:border-ink'
+    >
+      <span className='inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text' aria-hidden>
+        {icon}
+      </span>
+      <span className='hidden text-sm text-muted sm:inline'>{label}</span>
+      <span className='min-w-0 truncate font-medium sm:ml-auto'>{value}</span>
+    </a>
   )
 }
