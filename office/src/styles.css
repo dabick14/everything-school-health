@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Same tokens as the public website, so the office feels like part of ESH. */
+:root {
+  --bg: #f6f6f4;
+  --surface: #fefefe;
+  --ink: #161616;
+  --muted: #595955;
+  --line: #e2e1dd;
+  --accent: #f26a0c;
+  --accent-soft: #fdebdc;
+  --accent-text: #b04600;
+  --on-accent: #161616;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --surface: #1b1b1a;
+    --ink: #f2f1ee;
+    --muted: #a6a5a0;
+    --line: #2c2c2a;
+    --accent: #f47a20;
+    --accent-soft: #2e1d10;
+    --accent-text: #ff9b52;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}

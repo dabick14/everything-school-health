@@ -9,6 +9,8 @@ export const site = {
   phoneDisplay: '+233 54 309 4511',
   phoneHref: 'tel:+233543094511',
   whatsappNumber: '233543094511',
+  // ESH Office saves every contact form enquiry and emails it to the ESH inbox.
+  enquiryEndpoint: 'https://office.everythingschoolhealth.com/api/enquiry',
 }
 
 export const founder = {

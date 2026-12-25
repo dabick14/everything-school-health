@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "esh-office",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Only reachable through office.everythingschoolhealth.com, which sits behind Cloudflare Access.
+  "workers_dev": false,
+  "routes": [{ "pattern": "office.everythingschoolhealth.com", "custom_domain": true }],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "esh-office",
+      // Replaced with the real id after `wrangler d1 create esh-office`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "esh-office-files" }],
+  // Notification emails go to the ESH inbox (must be a verified Email Routing destination).
+  "send_email": [{ "name": "MAILER", "destination_address": "everythingschoolhealth@gmail.com" }],
+  "triggers": { "crons": ["0 7 * * *"] },
+  "vars": {
+    "SITE_ORIGIN": "https://everythingschoolhealth.com",
+    "MAIL_FROM": "office@everythingschoolhealth.com",
+    "ALLOWED_EMAILS": "everythingschoolhealth@gmail.com,dabick14@gmail.com",
+    // Set after creating the Access application: team domain and the application's AUD tag.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  }
+}

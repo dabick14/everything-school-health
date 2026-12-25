@@ -70,7 +70,10 @@ Full plan: https://claude.ai/artifact/4d9dUXJYty8TRQLY6mWBJ4
 - [ ] Add `www.everythingschoolhealth.com` (custom domain or redirect to the bare domain)
 - [ ] Retire the Vercel project (disconnect the repo, then delete)
 - [ ] Phase 1: Cloudflare Email Routing to `everythingschoolhealth@gmail.com`, plus Gmail "Send mail as" info@ and mercy@
-- [ ] Phase 2: dashboard with enquiries inbox, brand kit and document vault
+- [x] Phase 2 built locally in `office/` (enquiries inbox, document vault with expiry reminders, brand kit); website form saves enquiries to it
+- [ ] Phase 2 launch: `wrangler login` on the account that owns the domain, create D1 database and R2 bucket, run remote migration, deploy `esh-office`
+- [ ] Cloudflare Access app for `office.everythingschoolhealth.com` (allow approved emails, bypass `/api/enquiry`), then set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `office/wrangler.jsonc`
+- [ ] Switch the phone number in `lib/site.ts` when the new one is ready
 - [x] Brand kit built in `~/Downloads/ESH Brand Kit` and Google Drive folder "ESH Brand Kit" (guidelines and Google Business Profile copy as Google Docs)
 - [ ] Drag the four kit asset folders into the Drive folder
 - [ ] Load the document vault with the files in `~/Downloads/ESH` (company profile, course outlines, cost sheets, proposal)

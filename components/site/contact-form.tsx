@@ -3,12 +3,12 @@
 import { useState } from 'react'
 import { WhatsappLogo } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
-import { whatsappLink } from '@/lib/site'
+import { site, whatsappLink } from '@/lib/site'
 
-type Fields = { name: string; school: string; role: string; message: string }
+type Fields = { name: string; school: string; role: string; contact: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
 
-const empty: Fields = { name: '', school: '', role: '', message: '' }
+const empty: Fields = { name: '', school: '', role: '', contact: '', message: '' }
 
 const inputClass =
   'h-12 w-full rounded-xl border border-line bg-bg px-4 text-[15px] text-ink placeholder:text-muted/80 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-red-600'
@@ -43,7 +43,17 @@ export function ContactForm() {
       '',
       fields.message.trim(),
     ]
+    // Open WhatsApp first, inside the click, so pop-up blockers allow it.
     window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
+    const website = (e.currentTarget as HTMLFormElement).elements.namedItem('website') as HTMLInputElement | null
+    fetch(site.enquiryEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, website: website?.value ?? '' }),
+      keepalive: true,
+    }).catch(() => {
+      // WhatsApp already has the message; a failed save shouldn't block the visitor.
+    })
     setSent(true)
   }
 
@@ -72,7 +82,7 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className='grid gap-5 rounded-3xl border border-line bg-surface p-6 md:p-10'>
+    <form noValidate onSubmit={onSubmit} className='relative grid gap-5 rounded-3xl border border-line bg-surface p-6 md:p-10'>
       <div className='grid gap-5 sm:grid-cols-2'>
         <Field id='name' label='Your name' error={errors.name}>
           <input id='name' autoComplete='name' value={fields.name} onChange={set('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} className={inputClass} />
@@ -83,6 +93,9 @@ export function ContactForm() {
       </div>
       <Field id='school' label='School name' error={errors.school}>
         <input id='school' autoComplete='organization' value={fields.school} onChange={set('school')} aria-invalid={!!errors.school} aria-describedby={errors.school ? 'school-error' : undefined} className={inputClass} />
+      </Field>
+      <Field id='contact' label='Phone or email' hint='Optional, so we can reply if WhatsApp fails'>
+        <input id='contact' autoComplete='tel' value={fields.contact} onChange={set('contact')} className={inputClass} />
       </Field>
       <Field id='message' label='What do you need help with?' error={errors.message}>
         <textarea
@@ -96,6 +109,11 @@ export function ContactForm() {
           className={cn(inputClass, 'h-auto resize-none py-3')}
         />
       </Field>
+      {/* Hidden from people; bots that fill every field get ignored. */}
+      <div aria-hidden className='absolute -left-[9999px] h-px w-px overflow-hidden'>
+        <label htmlFor='website'>Website</label>
+        <input id='website' name='website' tabIndex={-1} autoComplete='off' />
+      </div>
       <button
         type='submit'
         className='mt-1 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 font-medium text-bg transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]'
