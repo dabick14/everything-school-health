@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'School Health Consulting',
   description:
     'Programme evaluations, health policy development, vendor recommendations and staffing guidance for schools in Ghana, aligned with the GES SHEP minimum package.',
+  alternates: { canonical: '/consulting' },
 }
 
 const groups = [
@@ -19,7 +20,7 @@ const groups = [
     title: 'Programme evaluations',
     summary: 'Find out where your health programme stands today.',
     items: [
-      { name: 'Compliance assessment', body: 'We check your health programmes against national and GES requirements, including the SHEP minimum package.' },
+      { name: 'Compliance audits', body: 'We check your health programme against Ghana Health Service and Ministry of Education standards, including the SHEP minimum package.' },
       { name: 'Effectiveness analysis', body: 'We collect and analyse data to show which health initiatives are working and which are not.' },
       { name: 'Gap identification', body: 'We pinpoint what is missing and give you a strategy to close each gap.' },
     ],
@@ -28,9 +29,18 @@ const groups = [
     title: 'Policy and programme development',
     summary: 'Put the right policies and programmes in writing and in practice.',
     items: [
-      { name: 'Health policy creation', body: 'Clear health policies that follow best practice and meet regulatory requirements.' },
-      { name: 'Curriculum development', body: 'Age-appropriate health education that engages students and builds healthy habits.' },
+      { name: 'Health programme development', body: 'Complete school health programmes covering physical health services and school counselling.' },
+      { name: 'Policies and strategic planning', body: 'Staff health policies, safeguarding policies and a strategic plan your team can follow.' },
       { name: 'Wellness programme design', body: 'Programmes that cover the physical, mental and social health of students and staff.' },
+    ],
+  },
+  {
+    title: 'School clinic and safe environment',
+    summary: 'Run a sick bay and a school day that keep children safe.',
+    items: [
+      { name: 'Clinic set-up and operations', body: 'We set up your sick bay or clinic and provide clinical supervision as it runs.' },
+      { name: 'First aid manual and forms', body: 'A first aid manual plus injury, incident and medication authorisation forms for your staff.' },
+      { name: 'Safe school environment', body: 'Hygiene, food safety and emergency preparedness measures, with training for cleaners, kitchen staff and facilities teams.' },
     ],
   },
   {
@@ -69,7 +79,7 @@ export default function ConsultingPage() {
               </Reveal>
               <Reveal delay={0.08}>
                 <p className='mt-7 max-w-[46ch] text-lg leading-relaxed text-muted md:text-xl'>
-                  We help you evaluate, build and staff a health programme that protects students and meets SHEP standards.
+                  Since 2014 we have helped schools evaluate, build and staff health programmes that protect students and meet SHEP standards.
                 </p>
               </Reveal>
               <Reveal delay={0.14} className='mt-10 flex flex-wrap items-center gap-3'>
@@ -103,7 +113,7 @@ export default function ConsultingPage() {
           <div className='mx-auto max-w-7xl'>
             <Reveal>
               <h2 className='max-w-[20ch] font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>
-                Four ways we strengthen your health programme
+                Five ways we strengthen your health programme
               </h2>
             </Reveal>
             <div className='mt-16 grid gap-16 md:gap-20'>

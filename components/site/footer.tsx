@@ -8,8 +8,9 @@ export function Footer() {
       <div className='mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8'>
         <div>
           <Image src='/esh-logo.svg' alt='Everything School Health' width={812} height={510} className='h-9 w-auto' />
-          <p className='mt-5 max-w-[36ch] leading-relaxed text-muted'>
-            School health programmes, training and staffing for basic and secondary schools in Ghana.
+          <p className='mt-5 font-display text-lg tracking-tight'>A healthy learner is a better learner.</p>
+          <p className='mt-2 max-w-[36ch] leading-relaxed text-muted'>
+            School health consultancy, training and staffing for basic and secondary schools in Ghana, since 2014.
           </p>
         </div>
         <nav aria-label='Footer' className='grid content-start gap-3 text-sm'>
