@@ -17,6 +17,15 @@ export const metadata: Metadata = {
 
 const groups = [
   {
+    title: 'Counselling and mental health',
+    summary: 'Build a school counselling programme that supports emotional well-being and learning.',
+    items: [
+      { name: 'Needs assessment', body: 'Surveys, interviews and focus groups with students, staff and parents to find out what your school needs.' },
+      { name: 'Counselling programme design', body: 'Structure, policies and referral procedures for mental health support, plus peer support and well-being workshops.' },
+      { name: 'Counsellor support and supervision', body: 'Guidance on recruiting and training counsellors, then supervision and evaluation as the programme runs.' },
+    ],
+  },
+  {
     title: 'Programme evaluations',
     summary: 'Find out where your health programme stands today.',
     items: [
@@ -113,7 +122,7 @@ export default function ConsultingPage() {
           <div className='mx-auto max-w-7xl'>
             <Reveal>
               <h2 className='max-w-[20ch] font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>
-                Five ways we strengthen your health programme
+                Six ways we strengthen your health programme
               </h2>
             </Reveal>
             <div className='mt-16 grid gap-16 md:gap-20'>

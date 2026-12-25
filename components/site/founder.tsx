@@ -1,19 +1,20 @@
 import Image from 'next/image'
-import { ArrowUpRight, Certificate, FirstAidKit, GraduationCap, Globe } from '@phosphor-icons/react/dist/ssr'
+import { ArrowUpRight, FirstAidKit, GraduationCap, HandHeart, Hospital, UsersThree } from '@phosphor-icons/react/dist/ssr'
 import { founder } from '@/lib/site'
 import { Reveal } from './reveal'
 
 const credentials = [
-  { icon: GraduationCap, text: 'Registered nurse with a degree in psychology' },
-  { icon: FirstAidKit, text: 'Certified first aid trainer, American Academy of Pediatrics' },
-  { icon: Globe, text: '20+ years of school health practice at an international school with 60+ nationalities' },
-  { icon: Certificate, text: 'Trains 100+ government school health staff free of charge every year' },
+  { icon: Hospital, text: '25 years leading school health at Lincoln Community School, Accra, 14 of them as Head School Nurse' },
+  { icon: GraduationCap, text: 'Registered nurse and midwife, MSc Clinical Leadership and Management (University of Ghana), BA Psychology' },
+  { icon: FirstAidKit, text: 'Certified instructor, Pediatric First Aid for Caregivers and Teachers, American Academy of Pediatrics' },
+  { icon: HandHeart, text: 'Advanced child protection training with ICPA, AISA and the Gundersen National Child Protection Training Center' },
+  { icon: UsersThree, text: 'Member of the National Association of School Nurses (USA)' },
 ]
 
 const stats = [
+  { value: '35+', label: 'Years in nursing' },
+  { value: '25', label: 'Years in school health' },
   { value: '100+', label: 'Schools with trained staff' },
-  { value: '2014', label: 'Founded ESH' },
-  { value: '20+', label: 'Years in school health' },
 ]
 
 export function Founder() {
@@ -29,10 +30,10 @@ export function Founder() {
           </h2>
           <div className='mt-8 grid max-w-[58ch] gap-5 text-lg leading-relaxed text-muted'>
             <p>
-              {founder.name} founded Everything School Health in 2014 and still oversees every school we work with, backed by a team of nurses, trainers and field staff.
+              {founder.name} began nursing at Korle Bu Teaching Hospital in 1989, including seven years as a cardiothoracic theatre nurse. She then spent 25 years running school health at Lincoln Community School, where she set up the school clinics, wrote its first aid manual and led its response to the 2009 H1N1 epidemic.
             </p>
             <p>
-              Her specialty is the part most schools never get help with: turning health rules on paper into a sick bay, a policy and a staff team that actually work on a normal school day. Every programme starts with her looking at how your school runs.
+              She founded Everything School Health to bring that standard to schools across Ghana. With her background in psychology, much of her work today is helping schools build counselling and mental health programmes. She still oversees every school we work with, backed by a team of nurses, counsellors and trainers.
             </p>
           </div>
           <ul className='mt-10 grid gap-4'>
@@ -62,7 +63,7 @@ export function Founder() {
               )}
             </div>
             <h3 className='mt-7 font-display text-2xl tracking-tight'>{founder.name}</h3>
-            <p className='mt-1 text-muted'>RN, BA Psychology</p>
+            <p className='mt-1 text-muted'>{founder.postnominals}</p>
             <p className='mt-2 font-medium text-accent-text'>{founder.role}, ESH</p>
             <dl className='mt-8 grid grid-cols-3 gap-4 border-t border-line pt-8'>
               {stats.map((s) => (
@@ -72,11 +73,14 @@ export function Founder() {
                 </div>
               ))}
             </dl>
+            <p className='mt-8 border-t border-line pt-6 text-sm leading-relaxed text-muted'>
+              First recipient of the scholarship award at the 16th Biennial School Nurses International Conference, Hong Kong, 2011
+            </p>
             <a
               href={founder.linkedin}
               target='_blank'
               rel='noopener noreferrer'
-              className='mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink'
+              className='mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink'
             >
               View {firstName} on LinkedIn
               <ArrowUpRight className='size-4' aria-hidden />

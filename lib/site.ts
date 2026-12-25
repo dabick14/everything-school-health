@@ -14,6 +14,7 @@ export const site = {
 export const founder = {
   name: 'Mercy Vanderpuije',
   role: 'Founder and Lead Nurse Consultant',
+  postnominals: 'RN, RM, MSc, BA',
   linkedin: 'https://www.linkedin.com/in/mercy-agyemang-vanderpuije-b1463769/',
   // 157px LinkedIn thumbnail for now; swap for a larger headshot when we have one. Initials show if unset.
   photo: '/photos/mercy-vanderpuije.jpg' as string | undefined,

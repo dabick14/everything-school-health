@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Buildings,
+  Brain,
   Certificate,
   Check,
   EnvelopeSimple,
@@ -43,6 +44,21 @@ const values = [
   { name: 'Equity', body: 'Every child deserves quality health support in school.' },
 ]
 
+const counsellingGoals = [
+  'Social and emotional skills: self-awareness, self-control and healthy relationships',
+  'Support for students and staff dealing with stress, anxiety or low mood',
+  'Better learning, by tackling the emotional causes of poor results',
+  'Resilience and emotional intelligence through workshops and peer support',
+  'Career guidance for the move to further education or work',
+]
+
+const counsellingSteps = [
+  { title: 'Needs assessment', body: 'Surveys, interviews and focus groups with students, staff and parents show what your school actually needs.' },
+  { title: 'Programme design', body: 'A counselling programme with clear structure, policies and referral procedures, written for your school.' },
+  { title: 'Counsellors', body: 'Guidance on recruiting, training and developing qualified school counsellors.' },
+  { title: 'Supervision and review', body: 'We supervise the programme as it runs and measure its impact, so it keeps working.' },
+]
+
 const courseOutcomes = [
   'Recognise an ill or injured child',
   'Perform CPR on infants and children',
@@ -66,6 +82,10 @@ const faqs: FaqItem[] = [
   {
     q: 'Is the first aid training certified?',
     a: 'Yes. Our first aid and CPR course follows the American Academy of Pediatrics programme Pediatric First Aid for Caregivers and Teachers, taught by an AAP-certified trainer. Everyone who passes the skills practice and review test receives a certificate.',
+  },
+  {
+    q: 'Do you help schools set up counselling and mental health support?',
+    a: 'Yes, it is one of our main services. We assess your school\'s needs, design a counselling programme with policies and referral procedures, help you recruit and train counsellors, and supervise the programme once it is running.',
   },
   {
     q: 'Can you provide a school nurse, even temporarily?',
@@ -231,25 +251,42 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              {/* Consulting */}
+              {/* Counselling */}
               <Reveal delay={0.06} className='md:col-span-2'>
                 <Link
-                  href='/consulting'
+                  href='#counselling'
                   className='group flex h-full min-h-[240px] flex-col justify-between rounded-3xl bg-accent p-7 text-on-accent transition-transform duration-500 hover:-translate-y-1'
                 >
                   <div className='flex items-start justify-between'>
-                    <ShieldCheck className='size-8' aria-hidden />
+                    <Brain className='size-8' aria-hidden />
                     <ArrowUpRight className='size-6 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5' aria-hidden />
                   </div>
                   <div>
+                    <h3 className='font-display text-2xl tracking-tight'>Counselling and mental health</h3>
+                    <p className='mt-2 leading-relaxed'>A school counselling programme that supports students&apos; emotional well-being, behaviour and learning.</p>
+                  </div>
+                </Link>
+              </Reveal>
+
+              {/* Consulting */}
+              <Reveal delay={0.12} className='md:col-span-2'>
+                <Link
+                  href='/consulting'
+                  className='group flex h-full min-h-[240px] flex-col justify-between rounded-3xl border border-line bg-surface p-7 transition-transform duration-500 hover:-translate-y-1'
+                >
+                  <div className='flex items-start justify-between'>
+                    <ShieldCheck className='size-8 text-accent-text' aria-hidden />
+                    <ArrowUpRight className='size-6 text-muted transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5' aria-hidden />
+                  </div>
+                  <div>
                     <h3 className='font-display text-2xl tracking-tight'>School health consulting</h3>
-                    <p className='mt-2 leading-relaxed'>Health programmes, compliance audits, strategic planning and staff health policies.</p>
+                    <p className='mt-2 leading-relaxed text-muted'>Health programmes, compliance audits, strategic planning and staff health policies.</p>
                   </div>
                 </Link>
               </Reveal>
 
               {/* Staffing */}
-              <Reveal delay={0.12} className='flex min-h-[240px] flex-col justify-between rounded-3xl border border-line bg-surface p-7 md:col-span-2'>
+              <Reveal className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl border border-line bg-surface p-7 md:col-span-2'>
                 <Stethoscope className='size-8 text-accent-text' aria-hidden />
                 <div>
                   <h3 className='font-display text-2xl tracking-tight'>Nurses and health staff</h3>
@@ -260,7 +297,7 @@ export default function Home() {
               </Reveal>
 
               {/* Child protection */}
-              <Reveal className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl bg-panel p-7 text-on-panel md:col-span-2'>
+              <Reveal delay={0.06} className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl bg-panel p-7 text-on-panel md:col-span-2'>
                 <HandHeart className='size-8 text-accent' aria-hidden />
                 <div>
                   <h3 className='font-display text-2xl tracking-tight'>Child protection</h3>
@@ -271,7 +308,7 @@ export default function Home() {
               </Reveal>
 
               {/* Athletic safety */}
-              <Reveal delay={0.06} className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl border border-line bg-accent-soft p-7 md:col-span-2'>
+              <Reveal delay={0.12} className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl border border-line bg-accent-soft p-7 md:col-span-2'>
                 <Trophy className='size-8 text-accent-text' aria-hidden />
                 <div>
                   <h3 className='font-display text-2xl tracking-tight'>Athletic safety</h3>
@@ -282,8 +319,8 @@ export default function Home() {
               </Reveal>
 
               {/* Supplies */}
-              <Reveal delay={0.12} className='flex min-h-[240px] flex-col justify-between gap-10 rounded-3xl border border-line bg-surface p-7 md:col-span-2'>
-                <Package className='size-8 text-accent-text' aria-hidden />
+              <Reveal className='flex flex-col gap-6 rounded-3xl border border-line bg-surface p-7 sm:flex-row sm:items-center md:col-span-6'>
+                <Package className='size-8 shrink-0 text-accent-text' aria-hidden />
                 <div>
                   <h3 className='font-display text-2xl tracking-tight'>Health supplies</h3>
                   <p className='mt-2 leading-relaxed text-muted'>
@@ -293,6 +330,47 @@ export default function Home() {
               </Reveal>
             </div>
           </div>
+        </section>
+
+        {/* Counselling and mental health programme */}
+        <section id='counselling' className='px-4 pb-20 md:px-8 md:pb-28'>
+          <Reveal className='mx-auto max-w-7xl rounded-3xl bg-accent-soft p-7 md:p-14'>
+            <div className='grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16'>
+              <div className='min-w-0'>
+                <h2 className='font-display text-4xl leading-[1.05] tracking-tight md:text-5xl'>
+                  Counselling and mental health support, built into your school.
+                </h2>
+                <p className='mt-6 max-w-[52ch] text-lg leading-relaxed text-muted'>
+                  Stress, anxiety and behaviour problems show up in the classroom long before anyone names them. We help you set up a school counselling programme that supports students, teachers and families, then stay with you while it runs.
+                </p>
+                <MessageButton
+                  size='lg'
+                  className='mt-8'
+                  message="Hello ESH, I'd like to talk about a counselling and mental health programme for my school."
+                />
+              </div>
+              <div className='min-w-0'>
+                <h3 className='font-display text-lg tracking-tight text-accent-text'>What the programme builds</h3>
+                <ul className='mt-5 grid gap-3'>
+                  {counsellingGoals.map((g) => (
+                    <li key={g} className='flex gap-3 leading-snug'>
+                      <Check weight='bold' className='mt-0.5 size-4 shrink-0 text-accent-text' aria-hidden />
+                      {g}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <ol className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+              {counsellingSteps.map((step, i) => (
+                <li key={step.title} className='rounded-2xl bg-surface p-6'>
+                  <span className='font-display text-sm text-accent-text'>{i + 1}</span>
+                  <h3 className='mt-2 font-display text-xl tracking-tight'>{step.title}</h3>
+                  <p className='mt-2 text-[15px] leading-relaxed text-muted'>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </section>
 
         {/* Flagship course */}

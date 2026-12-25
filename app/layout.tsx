@@ -51,6 +51,18 @@ const organizationJsonLd = {
     name: founder.name,
     jobTitle: founder.role,
     sameAs: [founder.linkedin],
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'University of Ghana' },
+      { '@type': 'CollegeOrUniversity', name: 'Methodist University College Ghana' },
+    ],
+    memberOf: { '@type': 'Organization', name: 'National Association of School Nurses' },
+    hasCredential: [
+      'State Registered Nurse',
+      'Certified Midwife',
+      'MSc Clinical Leadership and Management',
+      'BA Psychology',
+      'American Academy of Pediatrics PedFACTS First Aid Instructor',
+    ].map((name) => ({ '@type': 'EducationalOccupationalCredential', name })),
   },
   areaServed: [
     { '@type': 'Country', name: 'Ghana' },
@@ -67,7 +79,7 @@ const organizationJsonLd = {
     'School nursing',
     'School Health Education Programme (SHEP)',
     'Child protection and safeguarding',
-    'School mental health awareness',
+    'School counselling and mental health programmes',
   ],
 }
 
