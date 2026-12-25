@@ -166,7 +166,7 @@ export default function Home() {
             <Reveal delay={0.1} className='relative'>
               <div className='relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/5.2]'>
                 <Image
-                  src='/eshfront3.jpg'
+                  src='/photos/training-rescue-breaths.webp'
                   alt='An ESH trainer guides a teacher through rescue breaths on a CPR manikin'
                   fill
                   priority
@@ -215,7 +215,7 @@ export default function Home() {
               {/* Training, with photo */}
               <Reveal className='group relative min-h-[420px] overflow-hidden rounded-3xl md:col-span-4 md:row-span-2'>
                 <Image
-                  src='/eshfront2.JPG'
+                  src='/photos/training-group-compressions.webp'
                   alt='School staff practising chest compressions on CPR manikins'
                   fill
                   sizes='(min-width: 768px) 66vw, 100vw'
@@ -301,7 +301,7 @@ export default function Home() {
             <Reveal className='grid grid-cols-5 gap-4'>
               <div className='relative col-span-5 aspect-[3/2] overflow-hidden rounded-3xl sm:col-span-3 sm:aspect-[4/5]'>
                 <Image
-                  src='/photos/infant-cpr-training.jpg'
+                  src='/photos/infant-cpr-training.webp'
                   alt='An ESH trainer shows teachers how to give infant CPR on baby manikins'
                   fill
                   sizes='(min-width: 1024px) 28vw, (min-width: 640px) 60vw, 100vw'
@@ -311,7 +311,7 @@ export default function Home() {
               <div className='col-span-5 grid gap-4 sm:col-span-2'>
                 <div className='relative aspect-[3/2] overflow-hidden rounded-3xl sm:aspect-auto'>
                   <Image
-                    src='/photos/bandaging-practice.jpg'
+                    src='/photos/bandaging-practice.webp'
                     alt='A teacher practises bandaging during an ESH first aid session'
                     fill
                     sizes='(min-width: 1024px) 18vw, (min-width: 640px) 40vw, 100vw'
@@ -320,7 +320,7 @@ export default function Home() {
                 </div>
                 <div className='relative hidden overflow-hidden rounded-3xl sm:block'>
                   <Image
-                    src='/photos/cpr-skills-practice.jpg'
+                    src='/photos/cpr-skills-practice.webp'
                     alt='Staff practising chest compressions on adult CPR manikins'
                     fill
                     sizes='(min-width: 1024px) 18vw, 40vw'

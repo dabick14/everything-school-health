@@ -96,7 +96,7 @@ export default function ConsultingPage() {
             <Reveal delay={0.1}>
               <div className='relative aspect-[4/3] overflow-hidden rounded-3xl'>
                 <Image
-                  src='/eshfront2.JPG'
+                  src='/photos/training-group-compressions.webp'
                   alt='School staff practising chest compressions during an ESH training session'
                   fill
                   priority

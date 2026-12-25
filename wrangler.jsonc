@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "everything-school-health",
+  "compatibility_date": "2026-12-01",
+  // Static site: Cloudflare serves the exported files in out/ directly, no Worker code.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
