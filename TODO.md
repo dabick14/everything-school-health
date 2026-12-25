@@ -21,7 +21,8 @@ Already in place: page titles and descriptions, Open Graph tags, `ProfessionalSe
 
 ### Now: foundations (needed before anything ranks)
 
-- [ ] Point `everythingschoolhealth.com` and `www` at the hosting, and redirect `www` to the bare domain (or the reverse, but pick one)
+- [x] `everythingschoolhealth.com` points at the site (Cloudflare)
+- [ ] Redirect `www` to the bare domain
 - [x] Add a canonical URL to every page (`alternates.canonical` in the page metadata)
 - [x] Replace the default favicon with ESH icons (`app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`)
 - [x] Make a branded 1200x630 share image (`app/opengraph-image.tsx`) so WhatsApp and LinkedIn previews show the ESH card instead of a cropped photo
@@ -65,7 +66,9 @@ Already in place: page titles and descriptions, Open Graph tags, `ProfessionalSe
 Full plan: https://claude.ai/artifact/4d9dUXJYty8TRQLY6mWBJ4
 
 - [x] Hosting decided: move to Cloudflare (free for commercial use)
-- [ ] Migrate the site to Cloudflare Workers with OpenNext (`@opennextjs/cloudflare`), connect the domain, then retire the Vercel project
+- [x] Site live on Cloudflare as a static export (Worker `everything-school-health`, deploys on every push to `main`)
+- [ ] Add `www.everythingschoolhealth.com` (custom domain or redirect to the bare domain)
+- [ ] Retire the Vercel project (disconnect the repo, then delete)
 - [ ] Phase 1: Cloudflare Email Routing to `everythingschoolhealth@gmail.com`, plus Gmail "Send mail as" info@ and mercy@
 - [ ] Phase 2: dashboard with enquiries inbox, brand kit and document vault
 - [x] Brand kit built in `~/Downloads/ESH Brand Kit` and Google Drive folder "ESH Brand Kit" (guidelines and Google Business Profile copy as Google Docs)
