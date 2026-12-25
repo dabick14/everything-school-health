@@ -3,9 +3,9 @@ import { MessageButton } from './message-button'
 import { Reveal } from './reveal'
 
 const healthCheckIncludes = [
-  'A review of your current health setup against the SHEP minimum package',
+  'A review of your current health setup against SHEP and Ghana Health Service standards',
+  'A health policy checklist for your school, yours to keep whether you work with us or not',
   'A clear list of the gaps, with the most urgent ones first',
-  'Practical next steps you can act on, whether you work with us or not',
 ]
 
 export function HealthCheckOffer() {

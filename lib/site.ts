@@ -3,11 +3,20 @@ export const site = {
   shortName: 'ESH',
   url: 'https://everythingschoolhealth.com',
   description:
-    'School health programmes for Ghanaian schools. CPR and first aid training, school nurses and health staff, and consulting aligned with the GES SHEP minimum package.',
+    'School health consultancy in Ghana since 2014. Staff training, school nurses, safeguarding and SHEP compliance, trusted by over 100 schools.',
+  foundingYear: 2014,
   email: 'info@everythingschoolhealth.com',
   phoneDisplay: '+233 54 309 4511',
   phoneHref: 'tel:+233543094511',
   whatsappNumber: '233543094511',
+}
+
+export const founder = {
+  name: 'Mercy Vanderpuije',
+  role: 'Founder and Lead Nurse Consultant',
+  linkedin: 'https://www.linkedin.com/in/mercy-agyemang-vanderpuije-b1463769/',
+  // 157px LinkedIn thumbnail for now; swap for a larger headshot when we have one. Initials show if unset.
+  photo: '/photos/mercy-vanderpuije.jpg' as string | undefined,
 }
 
 export const defaultWhatsappMessage =
@@ -20,6 +29,7 @@ export function whatsappLink(message: string = defaultWhatsappMessage) {
 export const navLinks = [
   { href: '/#services', label: 'Services' },
   { href: '/consulting', label: 'Consulting' },
+  { href: '/#founder', label: 'About' },
   { href: '/#process', label: 'How we work' },
   { href: '/#faq', label: 'FAQ' },
 ]

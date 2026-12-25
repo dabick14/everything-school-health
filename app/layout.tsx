@@ -2,7 +2,7 @@ import type React from 'react'
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Geist } from 'next/font/google'
-import { site } from '@/lib/site'
+import { founder, site } from '@/lib/site'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const bricolage = Bricolage_Grotesque({
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | School Health Programmes in Ghana`,
     description: site.description,
-    images: [{ url: '/eshfront3.jpg', width: 1080, height: 720 }],
   },
   twitter: { card: 'summary_large_image' },
 }
@@ -45,13 +44,29 @@ const organizationJsonLd = {
   description: site.description,
   email: site.email,
   telephone: site.phoneDisplay,
-  areaServed: { '@type': 'Country', name: 'Ghana' },
+  foundingDate: String(site.foundingYear),
+  founder: {
+    '@type': 'Person',
+    name: founder.name,
+    jobTitle: founder.role,
+    sameAs: [founder.linkedin],
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Ghana' },
+    ...['Greater Accra', 'Ashanti', 'Central', 'Eastern'].map((name) => ({
+      '@type': 'AdministrativeArea',
+      name: `${name} Region`,
+    })),
+  ],
   knowsAbout: [
     'School health',
     'CPR training',
     'First aid training',
+    'Pediatric first aid (American Academy of Pediatrics)',
     'School nursing',
     'School Health Education Programme (SHEP)',
+    'Child protection and safeguarding',
+    'School mental health awareness',
   ],
 }
 
