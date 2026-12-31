@@ -9,7 +9,7 @@ Last updated: 25 Dec 2026 (evening).
 - [ ] Commit and merge the `content/business-plan` branch (business plan, documents, founder section)
 - [x] Founder photo set (`public/photos/mercy-vanderpuije.jpg`, 157px LinkedIn thumbnail)
 - [ ] Get a high-resolution headshot of Mercy (founder card, Google profile, LinkedIn)
-- [ ] Confirm Mercy's title ("Founder and Lead Nurse Consultant" is used now)
+- [x] Mercy's title confirmed: "Founder and Managing Consultant"
 - [ ] Confirm copy that claims she "oversees every school we work with" and the founder section's "her specialty" paragraph
 - [ ] Decide whether to show prices (the three cost sheets disagree: GH₵150, 160 and 250 per trainee)
 - [ ] Ask Christland Community School (and others) for permission to be named, plus a short quote each
